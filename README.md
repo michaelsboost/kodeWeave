@@ -6,7 +6,7 @@
 
 AI can help write code. kodeWeave gives you a place to make it yours: experiment, edit, run, refine, export, and share interactive projects. Free, open source, and ready on desktop or mobile — no account required.
 
-![kodeWeave](https://raw.githubusercontent.com/michaelsboost/kodeWeave/main/imgs/header.png)
+![kodeWeave](https://raw.githubusercontent.com/michaelsboost/kodeWeave/main/imgs/promo.png)
 
 [![Launch App](https://img.shields.io/badge/launch-kodeWeave-00bcd4)](https://michaelsboost.com/kodeWeave/go/)
 [![Version](https://img.shields.io/badge/version-1.3.3-ff2b75)](https://github.com/michaelsboost/kodeWeave)
