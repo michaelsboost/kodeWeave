@@ -4884,6 +4884,7 @@ window.renderPreview = async (forceRun = false) => {
   let scriptTags = '';
   let cssTags = '';
   project.libraries.forEach(library => {
+    library = new URL(library, document.baseURI).href;
     if (library.endsWith('.js')) {
       scriptTags += `<script src="${library}"></script>\n    `;
     } else if (library.endsWith('.css')) {
@@ -4934,19 +4935,19 @@ window.renderPreview = async (forceRun = false) => {
   <body>
     ${await compileCode('html')}
     ${scriptTags ? scriptTags : ''}
-    ${project.css_pre_processor === 'less' ? '<script src="libraries/preprocessors/less.js"></script>' : ''}
+    ${project.css_pre_processor === 'less' ? `<script src="${new URL("libraries/preprocessors/less.js", document.baseURI).href}"></script>` : ''}
     <script type="${project.module ? 'module' : 'text/javascript'}" src="${jsLink}"></script>
   </body>
 </html>`;
   if (forceRun) {
-    // Use srcdoc instead of a blob URL for the preview document. A blob-backed
-    // top-level preview can strip the useful HTTP(S) referrer/origin context
-    // that nested third-party embeds (for example YouTube lightboxes) rely on.
-    // srcdoc keeps the preview isolated by the iframe sandbox while making its
-    // embedding context behave much closer to the exported project.
+    // Give each preview its own URL so native fragment navigation stays inside it.
+    const previousURL = iframe.dataset.previewUrl;
+    const previewURL = createBlobURL(iframeSrc, 'text/html');
     iframe.onload = () => observePreviewTheme(iframe);
-    iframe.removeAttribute('src');
-    iframe.srcdoc = iframeSrc;
+    iframe.removeAttribute('srcdoc');
+    iframe.dataset.previewUrl = previewURL;
+    iframe.src = previewURL;
+    if (previousURL) URL.revokeObjectURL(previousURL);
   }
 }
 
